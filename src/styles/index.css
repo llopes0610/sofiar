@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  :focus-visible {
+    outline: 2px solid #0077cc;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-brand-600;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-6 bg-current;
+  }
+  .eyebrow-light {
+    @apply text-sky;
+  }
+  .h2 {
+    @apply text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-navy sm:text-[2.5rem] lg:text-[2.75rem];
+  }
+  .lead {
+    @apply text-[1.0625rem] leading-relaxed text-ink-muted sm:text-lg;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-6 text-center sm:whitespace-nowrap text-[0.95rem] font-bold transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-whatsapp {
+    @apply bg-whatsapp text-[#05351B] shadow-[0_10px_30px_-12px_rgba(37,211,102,0.8)] hover:-translate-y-0.5 hover:bg-[#2fe072] active:translate-y-0;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:-translate-y-0.5 hover:bg-brand-600 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply border border-navy/15 bg-white text-navy hover:border-brand hover:text-brand;
+  }
+  .btn-ghost-light {
+    @apply border border-white/20 bg-white/5 text-white backdrop-blur hover:border-white/40 hover:bg-white/10;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-bold text-brand transition-colors hover:text-brand-700;
+  }
+  .prose-sofiar h2 {
+    @apply mb-3 mt-10 text-2xl font-extrabold tracking-tight text-navy;
+  }
+  .prose-sofiar h3 {
+    @apply mb-2 mt-6 text-lg font-bold text-navy;
+  }
+  .prose-sofiar p,
+  .prose-sofiar li {
+    @apply leading-relaxed text-ink-muted;
+  }
+  .prose-sofiar p {
+    @apply mb-4;
+  }
+  .prose-sofiar ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-sofiar a {
+    @apply font-semibold text-brand underline underline-offset-2;
+  }
+}

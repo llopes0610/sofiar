@@ -1,0 +1,47 @@
+{
+  "name": "sofiar-refrigeracao",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site institucional e ferramenta interna de Ordem de Serviço da Sofiar Refrigeração.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && npm run build:client && npm run build:server && npm run prerender",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "brand:assets": "node scripts/generate-brand-assets.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.1.0",
+    "@hookform/resolvers": "^7.0.9",
+    "framer-motion": "^11.18.2",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.80.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-hook-form": "^7.92.0",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/manrope": "^5.3.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "autoprefixer": "^10.7.0",
+    "opentype.js": "^2.0.0",
+    "postcss": "^8.5.33",
+    "sharp": "^0.35.5",
+    "tailwindcss": "3.4.15",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}
