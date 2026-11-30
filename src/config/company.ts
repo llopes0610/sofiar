@@ -51,8 +51,8 @@ export const company = {
   },
 
   instagram: {
-    handle: 'capistrano.ericles',
-    url: 'https://www.instagram.com/capistrano.ericles/',
+    handle: 'sofiar.climatizacao',
+    url: 'https://www.instagram.com/sofiar.climatizacao/',
   },
 
   region: {
